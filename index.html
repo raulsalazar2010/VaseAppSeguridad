@@ -1,0 +1,816 @@
+<!-- REEMPLAZAR COMPLETAMENTE index.html -->
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VaseApp Seguridad</title>
+
+<link rel="stylesheet" href="estilos.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- LOGIN -->
+
+<section id="login" class="login">
+
+<div class="login-card">
+
+<img src="img/logo.png" class="logo">
+
+<h1>VaseApp Seguridad</h1>
+
+<p class="subtitulo">
+
+Sistema de gestión de seguridad privada
+
+</p>
+
+<input type="text" id="usuario" placeholder="Usuario">
+
+<input type="password" id="password" placeholder="Contraseña">
+
+<button onclick="iniciarSesion()">
+
+INGRESAR
+
+</button>
+
+<p class="olvido">
+
+¿Olvidó su contraseña?
+
+</p>
+
+</div>
+
+</section>
+
+<!-- PANEL GUARDA -->
+
+<section id="guarda" class="panel oculto">
+
+<header class="toolbar">
+
+<button onclick="abrirMenu('menuGuarda')">
+
+☰
+
+</button>
+
+<h2>VaseApp Seguridad</h2>
+
+<img src="img/logo.png" class="logoToolbar">
+
+</header>
+
+<nav id="menuGuarda" class="menu">
+
+<a href="#">
+
+<i class="fa-solid fa-house"></i>
+
+Inicio
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-user"></i>
+
+Mi perfil
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Programación de turnos
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-file-lines"></i>
+
+Reportes
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-comments"></i>
+
+Comunicación
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-circle-question"></i>
+
+Ayuda
+
+</a>
+
+<a href="#" onclick="cerrarSesion()">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Cerrar sesión
+
+</a>
+
+</nav>
+
+<div class="usuario">
+
+<img src="img/guarda.jpg">
+
+<h3>Juan Pérez</h3>
+
+<p>Guarda de Seguridad</p>
+
+</div>
+
+<div class="contenedor">
+
+<div class="card">
+
+<h3>📅 PROGRAMACIÓN DE TURNOS</h3>
+
+<p>
+
+Consulta de horarios y programación mensual.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📑 REPORTES</h3>
+
+<p>
+
+Registro y consulta de novedades operativas.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>💬 COMUNICACIÓN</h3>
+
+<p>
+
+Chat con supervisor, residente y central.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PANEL SUPERVISOR -->
+
+<section id="supervisor" class="panel oculto">
+
+<header class="toolbar">
+
+<button onclick="abrirMenu('menuSupervisor')">
+
+☰
+
+</button>
+
+<h2>Supervisor</h2>
+
+<img src="img/logo.png" class="logoToolbar">
+
+</header>
+
+<nav id="menuSupervisor" class="menu">
+
+<a href="#">
+
+<i class="fa-solid fa-house"></i>
+
+Inicio
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-user"></i>
+
+Mi perfil
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Programación
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-file-lines"></i>
+
+Reportes
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-comments"></i>
+
+Comunicación
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-gear"></i>
+
+Configuración
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-circle-question"></i>
+
+Ayuda
+
+</a>
+
+<a href="#" onclick="cerrarSesion()">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Cerrar sesión
+
+</a>
+
+</nav>
+
+<div class="usuario">
+
+<img src="img/supervisor.jpg">
+
+<h3>Carlos Rodríguez</h3>
+
+<p>Supervisor</p>
+
+</div>
+
+<div class="contenedor">
+
+<div class="card">
+
+<h3>📅 PROGRAMACIÓN</h3>
+
+<p>
+
+Visualización y validación de turnos.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📑 REPORTES</h3>
+
+<p>
+
+Validación de novedades operativas.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>💬 COMUNICACIÓN</h3>
+
+<p>
+
+Comunicación con guardas y central.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PANEL JEFE OPERATIVO -->
+
+<section id="jefe" class="panel oculto">
+
+<header class="toolbar">
+
+<button onclick="abrirMenu('menuJefe')">
+
+☰
+
+</button>
+
+<h2>Jefe Operativo</h2>
+
+<img src="img/logo.png" class="logoToolbar">
+
+</header>
+
+<nav id="menuJefe" class="menu">
+
+<a href="#">
+
+<i class="fa-solid fa-house"></i>
+
+Inicio
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-user"></i>
+
+Mi perfil
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-users"></i>
+
+Gestión de usuarios
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-building"></i>
+
+Gestión de unidades
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Programación general
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-file-lines"></i>
+
+Reportes generales
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-comments"></i>
+
+Comunicación general
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Indicadores operativos
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-gear"></i>
+
+Configuración
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-circle-question"></i>
+
+Ayuda
+
+</a>
+
+<a href="#" onclick="cerrarSesion()">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Cerrar sesión
+
+</a>
+
+</nav>
+
+<div class="usuario">
+
+<img src="img/jefe.jpg">
+
+<h3>Andrés Salazar</h3>
+
+<p>Jefe Operativo</p>
+
+</div>
+
+<div class="contenedor">
+
+<div class="card">
+
+<h3>👥 GESTIÓN GENERAL DE USUARIOS</h3>
+
+<p>
+
+Administración de guardas, supervisores y residentes.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📅 PROGRAMACIÓN GENERAL</h3>
+
+<p>
+
+Asignación y supervisión de turnos operativos.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🏢 GESTIÓN DE UNIDADES</h3>
+
+<p>
+
+Control de unidades y puestos asignados.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📑 REPORTES GENERALES</h3>
+
+<p>
+
+Consulta y validación de novedades del sistema.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PANEL RESIDENTE -->
+
+<section id="residente" class="panel oculto">
+
+<header class="toolbar">
+
+<button onclick="abrirMenu('menuResidente')">
+
+☰
+
+</button>
+
+<h2>Residente</h2>
+
+<img src="img/logo.png" class="logoToolbar">
+
+</header>
+
+<nav id="menuResidente" class="menu">
+
+<a href="#">
+
+<i class="fa-solid fa-house"></i>
+
+Inicio
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-user"></i>
+
+Mi perfil
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-building"></i>
+
+Registrar unidad
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Programación
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-comments"></i>
+
+Comunicación
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-circle-question"></i>
+
+Ayuda
+
+</a>
+
+<a href="#" onclick="cerrarSesion()">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Cerrar sesión
+
+</a>
+
+</nav>
+
+<div class="usuario">
+
+<img src="img/residente.jpg">
+
+<h3>Laura Gómez</h3>
+
+<p>Residente</p>
+
+</div>
+
+<div class="contenedor">
+
+<div class="card">
+
+<h3>🏢 REGISTRO DE UNIDAD</h3>
+
+<p>
+
+Registro de apartamentos y unidades.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📅 PROGRAMACIÓN</h3>
+
+<p>
+
+Visualización del personal asignado.
+
+</p>
+
+<p class="chatTurno">
+
+💬 Chat con personal en turno
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PANEL ADMIN -->
+
+<section id="admin" class="panel oculto">
+
+<header class="toolbar">
+
+<button onclick="abrirMenu('menuAdmin')">
+
+☰
+
+</button>
+
+<h2>Administrador</h2>
+
+<img src="img/logo.png" class="logoToolbar">
+
+</header>
+
+<nav id="menuAdmin" class="menu">
+
+<a href="#">
+
+<i class="fa-solid fa-house"></i>
+
+Inicio
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-users"></i>
+
+Gestión total de usuarios
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-building"></i>
+
+Gestión total de unidades
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Programación global
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-file-lines"></i>
+
+Control total de reportes
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-comments"></i>
+
+Comunicación general
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Indicadores generales
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-server"></i>
+
+Control del sistema
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+Seguridad del sistema
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-gear"></i>
+
+Configuración avanzada
+
+</a>
+
+<a href="#">
+
+<i class="fa-solid fa-circle-question"></i>
+
+Ayuda
+
+</a>
+
+<a href="#" onclick="cerrarSesion()">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Cerrar sesión
+
+</a>
+
+</nav>
+
+<div class="usuario">
+
+<img src="img/admin.jpg">
+
+<h3>Administrador</h3>
+
+<p>Control total del sistema VaseApp</p>
+
+</div>
+
+<div class="contenedor">
+
+<div class="card">
+
+<h3>⚙️ CONTROL TOTAL DEL SISTEMA</h3>
+
+<p>
+
+Administración general de toda la plataforma.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>👥 GESTIÓN TOTAL DE USUARIOS</h3>
+
+<p>
+
+Creación, edición, bloqueo y eliminación de usuarios.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🏢 GESTIÓN GENERAL DE UNIDADES</h3>
+
+<p>
+
+Administración de todas las unidades custodiadas.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📑 REPORTES GENERALES</h3>
+
+<p>
+
+Supervisión completa de novedades y operaciones.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
